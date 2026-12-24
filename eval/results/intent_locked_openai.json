@@ -1,0 +1,162 @@
+{
+  "schema_version": 1,
+  "task": "intent_triage",
+  "generated_at": "2026-12-24T09:32:37.946551+00:00",
+  "provider": "openai",
+  "model": "deepseek-chat",
+  "is_offline_rules": false,
+  "split": "locked",
+  "dataset_size": 106,
+  "summary": {
+    "n": 106,
+    "macro_f1_six_business": 0.9825,
+    "macro_f1_all_labels": 0.9766,
+    "micro_f1_all_labels": 0.9778,
+    "exact_set_match": 0.9717,
+    "primary_intent_accuracy": 0.9717,
+    "route_accuracy_on_route_cases": 0.9806,
+    "route_cases": 103,
+    "expected_action_accuracy": 0.8962,
+    "clarify_cases": 3,
+    "clarify_recall": 1.0,
+    "per_class": {
+      "order_service": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 22,
+        "tp": 22,
+        "fp": 0,
+        "fn": 0
+      },
+      "product_consult": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 14,
+        "tp": 14,
+        "fp": 0,
+        "fn": 0
+      },
+      "policy_faq": {
+        "precision": 0.9,
+        "recall": 1.0,
+        "f1": 0.9474,
+        "support": 18,
+        "tp": 18,
+        "fp": 2,
+        "fn": 0
+      },
+      "tech_support": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 18,
+        "tp": 18,
+        "fp": 0,
+        "fn": 0
+      },
+      "return_exchange": {
+        "precision": 1.0,
+        "recall": 0.9,
+        "f1": 0.9474,
+        "support": 20,
+        "tp": 18,
+        "fp": 0,
+        "fn": 2
+      },
+      "human_service": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "support": 12,
+        "tp": 12,
+        "fp": 0,
+        "fn": 0
+      },
+      "other": {
+        "precision": 1.0,
+        "recall": 0.8889,
+        "f1": 0.9412,
+        "support": 9,
+        "tp": 8,
+        "fp": 0,
+        "fn": 1
+      }
+    },
+    "primary_confusion": {
+      "order_service": {
+        "order_service": 21
+      },
+      "product_consult": {
+        "product_consult": 12
+      },
+      "policy_faq": {
+        "policy_faq": 16
+      },
+      "tech_support": {
+        "tech_support": 18
+      },
+      "return_exchange": {
+        "return_exchange": 16,
+        "policy_faq": 2
+      },
+      "human_service": {
+        "human_service": 12
+      },
+      "other": {
+        "other": 8,
+        "none": 1
+      }
+    },
+    "usage": {
+      "prompt_tokens": 78377,
+      "completion_tokens": 8151,
+      "total_tokens": 86528,
+      "model_calls": 106
+    },
+    "errors": 1,
+    "failures": [
+      {
+        "id": "locked_test-return-067",
+        "text": "申请退货以后怎么查进度",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "policy_faq"
+        ],
+        "gold_role": "returns",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-return-070",
+        "text": "退款进度怎么查询",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "policy_faq"
+        ],
+        "gold_role": "returns",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-clarify-089",
+        "text": "还是不行啊",
+        "gold": [
+          "other"
+        ],
+        "pred": [],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "ask_clarify",
+          "short_ambiguous"
+        ]
+      }
+    ]
+  }
+}

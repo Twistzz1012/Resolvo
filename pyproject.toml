@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "orderweave"
+version = "0.1.0"
+description = "Stateful multi-agent retail customer service demo built on MCP without LangGraph"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.2",
+  "mcp>=1.30,<2",
+  "openai>=1.30",
+  "httpx>=0.27",
+  "jsonschema>=4.20",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pytest-asyncio>=0.23"]
+ui = ["playwright>=1.50"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.packages.find]
+include = ["orderweave*"]
+
+[tool.setuptools.package-data]
+orderweave = ["static/*"]
+
+[project.scripts]
+orderweave = "orderweave.cli:main"

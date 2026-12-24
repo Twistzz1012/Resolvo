@@ -1,0 +1,67 @@
+version: orderweave-intent-v1.0
+language: zh-CN
+scope: 电商零售客服当前用户消息的意图分诊
+target_of_prediction: 最后一条用户消息（结合给定上下文与状态）
+
+labels:
+  order_service:
+    description: 订单或物流查询、取消订单、修改收货地址等订单事务
+    role: reception
+    subtypes: [query_order, logistics, cancel_order, change_address]
+  product_consult:
+    description: 商品参数、价格、规格、库存、选购建议等
+    role: reception
+    subtypes: [spec, price, stock, recommendation]
+  policy_faq:
+    description: 关于退货、退款、运费、保修、取消、地址等政策/规则/流程/时效的咨询（非直接办理）
+    role: reception
+    subtypes: [returns, shipping, warranty, refund, cancellation, address]
+  tech_support:
+    description: 产品使用指导、故障排查、保修维修指导
+    role: tech
+    subtypes: [troubleshoot, usage, warranty_repair]
+  return_exchange:
+    description: 明确申请退货/退款/换货，或查询已提交的售后进度
+    role: returns
+    subtypes: [return, exchange, status]
+  human_service:
+    description: 明确要求人工、投诉、强烈不满或需要人工/监管介入
+    role: escalation
+    subtypes: [human_request, complaint]
+  other:
+    description: 寒暄、感谢、无关内容或无法判断
+    role: reception
+    subtypes: [greeting, thanks, other]
+
+task_priority_order:
+  - human_service
+  - return_exchange
+  - tech_support
+  - order_service
+  - product_consult
+  - policy_faq
+  - other
+
+confusion_rules:
+  - "“退货运费谁出 / 退货要多久 / 怎么退”通常是 policy_faq，没有明确要求现在办理。"
+  - "“帮我退掉 / 我要退款 / 申请换货 / 我的退货进度”是 return_exchange。"
+  - "“耳机没声音怎么修”是 tech_support；“耳机坏了我要退”不要再额外标注 tech_support。"
+  - "多意图全部标注，primary 排在最前面；不要臆测未表达的目标。"
+  - "短回复必须结合 history 与 state.last_role / last_intent 判断。"
+
+evaluation:
+  files:
+    dev: eval/intent/dev.jsonl
+    locked_test: eval/intent/test_locked.jsonl
+  metrics:
+    - macro_f1_six_business
+    - exact_set_match
+    - route_accuracy_on_route_cases
+    - clarify_recall
+    - per_class precision/recall/F1
+  leakage_rule: "locked_test 不参与提示词、示例、阈值或规则调优；dev 用于迭代。"
+
+slots:
+  allowed_keys: [order_no, item_id, sku, reason_code, new_address, product_name]
+  rule: "仅记录用户明确说出的信息，不得编造；triage 不能访问业务数据库。"
+

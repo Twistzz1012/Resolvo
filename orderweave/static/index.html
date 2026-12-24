@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderWeave · 智能零售客服</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e65d3d'/%3E%3Cpath d='M17 19h8v26h-8zm11 0h8v26h-8zm11 0h8v26h-8z' fill='%23fff8ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="user-page">
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">OrderWeave</div>
+            <div class="brand-sub">零售客服 · 有状态多智能体</div>
+          </div>
+        </div>
+        <div class="side-badge"><span class="dot"></span> 本地演示环境</div>
+        <nav class="side-nav" aria-label="页面导航">
+          <a class="side-link active" href="/">用户聊天</a>
+          <a class="side-link" href="/agent" target="_blank" rel="noopener">人工坐席台 <span>↗</span></a>
+          <a class="side-link" href="/docs" target="_blank" rel="noopener">API 文档 <span>↗</span></a>
+        </nav>
+        <div class="side-note">
+          <div class="side-note-title">这套系统在做什么</div>
+          <p>接待、技术支持、退货办理、人工升级四个角色，共享一套 MCP 业务工具，通过结构化交接协作。</p>
+          <p>写操作先出草案，用户确认后才会真正执行。</p>
+        </div>
+      </div>
+      <div class="side-extra">
+        <div class="side-panel">
+          <div class="side-panel-label">当前模型</div>
+          <div id="providerBadge" class="side-panel-value">读取中…</div>
+          <div class="side-panel-hint">未配置 API 时为离线规则演示，不代表真实模型评测结果。</div>
+        </div>
+        <div class="side-footer">OrderWeave · 本地演示 · 数据为虚构样例</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <div class="eyebrow">CUSTOMER EXPERIENCE</div>
+          <h1 id="pageTitle">智能零售客服</h1>
+          <div id="sessionMeta" class="session-meta">请选择演示账号开始</div>
+        </div>
+        <div class="topbar-actions">
+          <span id="modeBadge" class="pill pill-ghost hidden">多 Agent</span>
+          <span id="phaseBadge" class="pill pill-live hidden">在线</span>
+          <button id="traceToggle" class="btn btn-ghost hidden" type="button">运行轨迹</button>
+          <button id="switchAccountBtn" class="btn btn-ghost hidden" type="button">切换账号</button>
+        </div>
+      </header>
+
+      <section id="loginView" class="login-view">
+        <div class="login-card">
+          <div class="eyebrow">DEMO SIGN IN</div>
+          <h2>用演示账号体验完整售后流程</h2>
+          <p class="login-lead">我们准备了三组虚构客户与订单。选择一个账号，和智能客服聊聊订单、地址、退换货或故障排查。</p>
+          <form id="loginForm" autocomplete="off">
+            <label class="field-label" for="loginCustomer">演示客户</label>
+            <select id="loginCustomer" class="input" required></select>
+            <div class="field-row">
+              <div>
+                <label class="field-label" for="loginCode">演示验证码</label>
+                <input id="loginCode" class="input" value="123456" maxlength="12" required>
+              </div>
+              <div>
+                <label class="field-label" for="loginMode">运行模式</label>
+                <select id="loginMode" class="input">
+                  <option value="multi">四角色多 Agent（默认）</option>
+                  <option value="single">单 Agent 对照基线</option>
+                </select>
+              </div>
+            </div>
+            <button id="loginBtn" class="btn btn-primary btn-wide" type="submit">进入客服会话</button>
+          </form>
+          <div class="login-foot">
+            <span class="lock-dot"></span> 身份核验由服务端完成，模型无法伪造 customer_id。演示码固定为 <code>123456</code>。
+          </div>
+        </div>
+      </section>
+
+      <section id="chatView" class="chat-view hidden">
+        <div id="chatScroll" class="chat-scroll" aria-live="polite"></div>
+        <div class="composer-wrap">
+          <div id="quickPrompts" class="quick-prompts">
+            <button type="button" class="quick-chip" data-text="帮我查一下我的订单">查订单</button>
+            <button type="button" class="quick-chip" data-text="我的耳机左耳没声音了，用了三天，我想退货">耳机质量问题退货</button>
+            <button type="button" class="quick-chip" data-text="我的咖啡机漏水了，怎么排查">咖啡机漏水排查</button>
+            <button type="button" class="quick-chip" data-text="退货运费谁出">退货运费政策</button>
+            <button type="button" class="quick-chip" data-text="转人工">转人工</button>
+          </div>
+          <form id="composer" class="composer">
+            <textarea id="messageInput" class="composer-input" rows="1" maxlength="2000" placeholder="输入您的问题，例如：帮我取消订单…"></textarea>
+            <button id="sendBtn" class="send-btn" type="submit" aria-label="发送">↑</button>
+          </form>
+          <div class="composer-hint">Enter 发送 · Shift + Enter 换行 · 所有退款与取消都会先展示确认草案</div>
+        </div>
+      </section>
+    </main>
+
+    <aside id="traceDrawer" class="trace-drawer hidden" aria-label="运行轨迹">
+      <div class="trace-head">
+        <div>
+          <div class="eyebrow">TRACE</div>
+          <h2>运行轨迹</h2>
+        </div>
+        <button id="traceClose" class="icon-btn" type="button" aria-label="关闭">×</button>
+      </div>
+      <p class="trace-lead">工具调用来自真实 MCP stdio 服务；身份与角色白名单在编排层注入和校验。</p>
+      <div id="traceTimeline" class="trace-timeline"></div>
+    </aside>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

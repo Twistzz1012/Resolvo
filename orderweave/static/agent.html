@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderWeave · 人工坐席台</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23e65d3d'/%3E%3Cpath d='M17 19h8v26h-8zm11 0h8v26h-8zm11 0h8v26h-8z' fill='%23fff8ee'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body class="agent-page">
+  <header class="agent-header">
+    <div class="brand brand-on-light">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div>
+        <div class="brand-name">OrderWeave <span class="brand-slash">/</span> 人工坐席台</div>
+        <div class="brand-sub">AI 暂停，人工接管 · 结构与事实都已准备好</div>
+      </div>
+    </div>
+    <div class="agent-header-actions">
+      <a class="btn btn-ghost" href="/" target="_blank" rel="noopener">用户聊天页 ↗</a>
+      <button id="refreshTickets" class="btn btn-primary" type="button">刷新队列</button>
+    </div>
+  </header>
+
+  <div class="agent-layout">
+    <aside class="ticket-panel">
+      <div class="ticket-panel-head">
+        <div>
+          <div class="eyebrow">HUMAN HANDOFF</div>
+          <h1>待处理工单</h1>
+        </div>
+        <div class="agent-name-box">
+          <label for="agentName">坐席名</label>
+          <input id="agentName" class="input input-small" value="演示坐席" maxlength="40">
+        </div>
+      </div>
+      <div id="statusTabs" class="status-tabs">
+        <button class="status-tab active" data-status="" type="button">全部</button>
+        <button class="status-tab" data-status="open" type="button">待认领</button>
+        <button class="status-tab" data-status="claimed" type="button">处理中</button>
+        <button class="status-tab" data-status="resolved" type="button">已结束</button>
+      </div>
+      <div id="ticketList" class="ticket-list"></div>
+    </aside>
+
+    <main class="ticket-detail">
+      <div id="ticketEmpty" class="detail-empty">
+        <div class="empty-mark">⌁</div>
+        <h2>选择一张工单</h2>
+        <p>当用户说“转人工”或问题需要人工升级时，工单会出现在这里。<br>打开左侧用户聊天页，发送“转人工”试试。</p>
+      </div>
+      <div id="ticketContent" class="hidden">
+        <div class="ticket-detail-head">
+          <div>
+            <div class="eyebrow" id="detailEyebrow">TICKET</div>
+            <h2 id="detailTitle">—</h2>
+            <div id="detailMeta" class="detail-meta"></div>
+          </div>
+          <div id="detailActions" class="detail-actions"></div>
+        </div>
+        <div class="detail-grid">
+          <section class="summary-card">
+            <div class="card-kicker">交接摘要</div>
+            <p id="detailSummary" class="summary-text"></p>
+            <dl id="detailFacts" class="facts"></dl>
+          </section>
+          <section class="conversation-card">
+            <div class="card-kicker">完整对话与处理记录</div>
+            <div id="operatorMessages" class="operator-messages"></div>
+          </section>
+        </div>
+        <form id="replyForm" class="operator-composer">
+          <textarea id="replyInput" class="composer-input" rows="2" maxlength="2000" placeholder="以人工坐席身份回复客户…"></textarea>
+          <div class="operator-composer-actions">
+            <button id="resolveBtn" class="btn btn-ghost" type="button">结束工单并恢复 AI</button>
+            <button id="replyBtn" class="btn btn-primary" type="submit">发送人工回复</button>
+          </div>
+        </form>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/static/agent.js" defer></script>
+</body>
+</html>

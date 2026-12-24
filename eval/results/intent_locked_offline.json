@@ -1,0 +1,741 @@
+{
+  "schema_version": 1,
+  "task": "intent_triage",
+  "generated_at": "2026-12-24T09:36:40.378507+00:00",
+  "provider": "offline",
+  "model": "offline-rules",
+  "is_offline_rules": true,
+  "split": "locked",
+  "dataset_size": 106,
+  "summary": {
+    "n": 106,
+    "macro_f1_six_business": 0.6505,
+    "macro_f1_all_labels": 0.612,
+    "micro_f1_all_labels": 0.6273,
+    "exact_set_match": 0.5849,
+    "primary_intent_accuracy": 0.6321,
+    "route_accuracy_on_route_cases": 0.8155,
+    "route_cases": 103,
+    "expected_action_accuracy": 0.6509,
+    "clarify_cases": 3,
+    "clarify_recall": 1.0,
+    "per_class": {
+      "order_service": {
+        "precision": 0.6786,
+        "recall": 0.8636,
+        "f1": 0.76,
+        "support": 22,
+        "tp": 19,
+        "fp": 9,
+        "fn": 3
+      },
+      "product_consult": {
+        "precision": 1.0,
+        "recall": 0.2143,
+        "f1": 0.3529,
+        "support": 14,
+        "tp": 3,
+        "fp": 0,
+        "fn": 11
+      },
+      "policy_faq": {
+        "precision": 0.875,
+        "recall": 0.3889,
+        "f1": 0.5385,
+        "support": 18,
+        "tp": 7,
+        "fp": 1,
+        "fn": 11
+      },
+      "tech_support": {
+        "precision": 0.75,
+        "recall": 0.3333,
+        "f1": 0.4615,
+        "support": 18,
+        "tp": 6,
+        "fp": 2,
+        "fn": 12
+      },
+      "return_exchange": {
+        "precision": 0.9375,
+        "recall": 0.75,
+        "f1": 0.8333,
+        "support": 20,
+        "tp": 15,
+        "fp": 1,
+        "fn": 5
+      },
+      "human_service": {
+        "precision": 1.0,
+        "recall": 0.9167,
+        "f1": 0.9565,
+        "support": 12,
+        "tp": 11,
+        "fp": 0,
+        "fn": 1
+      },
+      "other": {
+        "precision": 0.2424,
+        "recall": 0.8889,
+        "f1": 0.381,
+        "support": 9,
+        "tp": 8,
+        "fp": 25,
+        "fn": 1
+      }
+    },
+    "primary_confusion": {
+      "order_service": {
+        "order_service": 19,
+        "other": 2
+      },
+      "product_consult": {
+        "product_consult": 3,
+        "other": 9
+      },
+      "policy_faq": {
+        "policy_faq": 7,
+        "order_service": 6,
+        "other": 2,
+        "return_exchange": 1
+      },
+      "tech_support": {
+        "other": 9,
+        "tech_support": 6,
+        "policy_faq": 1,
+        "return_exchange": 2
+      },
+      "return_exchange": {
+        "other": 2,
+        "return_exchange": 13,
+        "tech_support": 2,
+        "order_service": 1
+      },
+      "human_service": {
+        "human_service": 11,
+        "other": 1
+      },
+      "other": {
+        "other": 8,
+        "order_service": 1
+      }
+    },
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "model_calls": 106
+    },
+    "errors": 0,
+    "failures": [
+      {
+        "id": "locked_test-order-002",
+        "text": "我下的单现在是什么情况",
+        "gold": [
+          "order_service"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-order-005",
+        "text": "我买的东西怎么还没发出来",
+        "gold": [
+          "order_service"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-017",
+        "text": "X1 的降噪深度是多少",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-018",
+        "text": "AUD-X1 是蓝牙几点几",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-019",
+        "text": "疾充充电器体积多大",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-020",
+        "text": "65W 充电器同时充手机会不会不够",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-021",
+        "text": "轻羽 K3 电池多大",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-022",
+        "text": "K3 能热插拔吗",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-023",
+        "text": "晨露咖啡机功率多大",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-025",
+        "text": "星尘保温杯多少毫升",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-product-026",
+        "text": "MUG-G1 是不锈钢的吗",
+        "gold": [
+          "product_consult"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-029",
+        "text": "签收后几天内可以无理由退货",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-031",
+        "text": "退货需要保留包装吗",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-033",
+        "text": "取消订单退款多久退回",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-034",
+        "text": "已签收订单还能取消吗",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-035",
+        "text": "发货后还能修改地址吗",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-036",
+        "text": "待发货订单可以改几次地址",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-041",
+        "text": "换货的运费谁出",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "return_exchange"
+        ],
+        "gold_role": "reception",
+        "pred_route": "returns",
+        "tags": []
+      },
+      {
+        "id": "locked_test-policy-042",
+        "text": "怎么申请质量问题退货",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-043",
+        "text": "蓝牙耳机搜索不到设备",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-044",
+        "text": "静界 X1 只有一只耳机有声音",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-046",
+        "text": "耳机声音断断续续",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-047",
+        "text": "充电器插上以后一点反应都没有",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-048",
+        "text": "氮化镓充电器充得特别烫",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-050",
+        "text": "键盘蓝牙模式打不出字",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-051",
+        "text": "咖啡机底座一直滴水",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-053",
+        "text": "咖啡机水箱有味怎么清理",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-054",
+        "text": "保温杯用了几天就不保温了",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "policy_faq"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-tech-055",
+        "text": "耳机怎么恢复出厂设置",
+        "gold": [
+          "tech_support"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "tech",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-return-058",
+        "text": "我要办理退款",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "returns",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-return-060",
+        "text": "买的咖啡机漏水，我要换一台",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "tech_support"
+        ],
+        "gold_role": "returns",
+        "pred_route": "tech",
+        "tags": []
+      },
+      {
+        "id": "locked_test-return-064",
+        "text": "订单里的咖啡机破了，要求退货",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "returns",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-return-068",
+        "text": "我的售后申请现在什么状态",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "returns",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-human-079",
+        "text": "我要联系你们负责人",
+        "gold": [
+          "human_service"
+        ],
+        "pred": [
+          "other"
+        ],
+        "gold_role": "escalation",
+        "pred_route": "reception",
+        "tags": []
+      },
+      {
+        "id": "locked_test-multi-091",
+        "text": "帮我取消 OW20260308012，顺便看下耳机有什么参数",
+        "gold": [
+          "order_service",
+          "product_consult"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-092",
+        "text": "耳机怎么重置，要是还不行我就申请退货",
+        "gold": [
+          "tech_support",
+          "return_exchange"
+        ],
+        "pred": [
+          "return_exchange"
+        ],
+        "gold_role": "tech",
+        "pred_route": "returns",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-093",
+        "text": "我想换货，另外退货运费谁承担",
+        "gold": [
+          "return_exchange",
+          "policy_faq"
+        ],
+        "pred": [
+          "return_exchange"
+        ],
+        "gold_role": "returns",
+        "pred_route": "returns",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-094",
+        "text": "帮我查订单 OW20260307011 的物流，再给我推荐一款耳机",
+        "gold": [
+          "order_service",
+          "product_consult"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-095",
+        "text": "我要投诉，另外帮我查一下 OW20260309001 的状态",
+        "gold": [
+          "human_service",
+          "order_service"
+        ],
+        "pred": [
+          "human_service"
+        ],
+        "gold_role": "escalation",
+        "pred_route": "escalation",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-096",
+        "text": "我要修改地址，顺便问下保修多久",
+        "gold": [
+          "order_service",
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-multi-097",
+        "text": "咖啡机漏水怎么修？还有能帮我换个新的吗",
+        "gold": [
+          "tech_support",
+          "return_exchange"
+        ],
+        "pred": [
+          "return_exchange"
+        ],
+        "gold_role": "tech",
+        "pred_route": "returns",
+        "tags": [
+          "multi_intent",
+          "hard"
+        ]
+      },
+      {
+        "id": "locked_test-ctx-099",
+        "text": "OW20260307011，咖啡机漏水",
+        "gold": [
+          "return_exchange"
+        ],
+        "pred": [
+          "tech_support",
+          "order_service"
+        ],
+        "gold_role": "returns",
+        "pred_route": "tech",
+        "tags": [
+          "context_dependent"
+        ]
+      },
+      {
+        "id": "locked_test-ctx-101",
+        "text": "那质量问题退货呢",
+        "gold": [
+          "policy_faq"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "context_dependent"
+        ]
+      },
+      {
+        "id": "locked_test-ctx-106",
+        "text": "明白了，谢谢",
+        "gold": [
+          "other"
+        ],
+        "pred": [
+          "order_service"
+        ],
+        "gold_role": "reception",
+        "pred_route": "reception",
+        "tags": [
+          "context_dependent",
+          "closing"
+        ]
+      }
+    ]
+  }
+}
